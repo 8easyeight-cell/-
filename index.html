@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Planner">
+<title>My Planner</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><p class="eyebrow">YOUR PERSONAL SPACE</p><h1>My Planner <span>✦</span></h1></div>
+  <button id="exportBtn" class="icon-btn" aria-label="バックアップを書き出す" title="バックアップ">↥</button>
+</header>
+<main>
+  <section class="greeting card">
+    <div><p id="todayLabel" class="muted"></p><h2>今日も、自分のペースで。</h2><p class="muted">小さな一歩を積み重ねよう。</p></div>
+    <div class="sun">☀</div>
+  </section>
+  <nav class="tabs" aria-label="メインメニュー">
+    <button class="tab active" data-page="home">ホーム</button>
+    <button class="tab" data-page="tasks">TODO</button>
+    <button class="tab" data-page="schedule">予定</button>
+    <button class="tab" data-page="habits">習慣</button>
+    <button class="tab" data-page="study">勉強</button>
+  </nav>
+  <section id="homePage" class="page active">
+    <div class="section-head"><h2>今日のまとめ</h2><span class="pill" id="datePill"></span></div>
+    <div class="stats">
+      <article class="stat card"><span class="stat-icon lilac">☑</span><p class="muted">残りのTODO</p><strong id="remainingCount">0</strong></article>
+      <article class="stat card"><span class="stat-icon peach">◷</span><p class="muted">今日の勉強</p><strong><span id="todayMinutes">0</span><small> 分</small></strong></article>
+    </div>
+    <div class="card content-card"><div class="section-head"><h3>今日やること</h3><button class="text-btn" data-goto="tasks">すべて見る →</button></div><div id="homeTasks" class="items"></div></div>
+    <div class="card content-card"><div class="section-head"><h3>今日の予定</h3><button class="text-btn" data-goto="schedule">予定を見る →</button></div><div id="homeEvents" class="items"></div></div>
+    <div class="card content-card"><div class="section-head"><h3>今日の習慣</h3><button class="text-btn" data-goto="habits">記録する →</button></div><div id="homeHabits" class="items"></div></div>
+  </section>
+  <section id="tasksPage" class="page">
+    <div class="section-head"><div><p class="eyebrow">GET THINGS DONE</p><h2>TODOリスト</h2></div><button class="primary-btn" id="addTaskBtn">＋ 追加</button></div>
+    <div class="filter-row"><button class="filter active" data-filter="open">未完了</button><button class="filter" data-filter="all">すべて</button><button class="filter" data-filter="done">完了済み</button></div>
+    <div id="taskList" class="items"></div>
+  </section>
+  <section id="schedulePage" class="page">
+    <div class="section-head"><div><p class="eyebrow">MAKE TIME FOR IT</p><h2>予定</h2></div><button class="primary-btn" id="addEventBtn">＋ 追加</button></div>
+    <div class="month-card card"><div class="month-nav"><button id="prevMonth" class="icon-btn">‹</button><h3 id="monthTitle"></h3><button id="nextMonth" class="icon-btn">›</button></div><div class="calendar-grid" id="calendar"></div></div>
+    <div class="card content-card"><div class="section-head"><h3 id="selectedDateTitle">選択日の予定</h3></div><div id="eventList" class="items"></div></div>
+  </section>
+  <section id="habitsPage" class="page">
+    <div class="section-head"><div><p class="eyebrow">LITTLE BY LITTLE</p><h2>習慣トラッカー</h2></div><button class="primary-btn" id="addHabitBtn">＋ 追加</button></div>
+    <p class="muted intro">できた日はチェック。完璧じゃなくても大丈夫。</p><div id="habitList" class="items"></div>
+  </section>
+  <section id="studyPage" class="page">
+    <div class="section-head"><div><p class="eyebrow">FOCUS ON YOU</p><h2>勉強ログ</h2></div></div>
+    <div class="card content-card"><h3>勉強した時間を記録</h3><form id="studyForm" class="form-grid"><label>科目<input id="studySubject" required maxlength="50" placeholder="例：英語"></label><label>勉強時間（分）<input id="studyMinutes" type="number" min="1" max="1440" required placeholder="例：30"></label><label>日付<input id="studyDate" type="date" required></label><button class="primary-btn full" type="submit">記録する</button></form></div>
+    <div class="card content-card"><div class="section-head"><h3>最近の記録</h3><strong id="totalStudy"></strong></div><div id="studyList" class="items"></div></div>
+  </section>
+  <footer><p>自分のペースで、ひとつずつ。</p><button id="importBtn" class="text-btn">バックアップを読み込む</button><input id="importFile" type="file" accept="application/json,.json" hidden><p class="tiny">データはこのブラウザ内に保存されるよ。定期的にバックアップしてね。</p></footer>
+</main>
+<dialog id="taskDialog"><form id="taskForm" method="dialog" class="dialog-form"><div class="dialog-head"><h2 id="taskDialogTitle">TODOを追加</h2><button type="button" class="icon-btn close-dialog">×</button></div><label>やること<input id="taskTitle" required maxlength="120" placeholder="例：数学の問題集 p.20-25"></label><div class="form-grid two"><label>締切<input id="taskDue" type="date"></label><label>優先度<select id="taskPriority"><option value="normal">ふつう</option><option value="high">高い</option><option value="low">低め</option></select></label></div><label>メモ（任意）<textarea id="taskNote" rows="3" maxlength="500" placeholder="必要なことを書いておこう"></textarea></label><button class="primary-btn full" type="submit">保存する</button><button id="deleteTaskBtn" class="danger-btn full" type="button" hidden>このTODOを削除</button></form></dialog>
+<dialog id="eventDialog"><form id="eventForm" method="dialog" class="dialog-form"><div class="dialog-head"><h2 id="eventDialogTitle">予定を追加</h2><button type="button" class="icon-btn close-dialog">×</button></div><label>予定<input id="eventTitle" required maxlength="120" placeholder="例：英語の小テスト"></label><div class="form-grid two"><label>日付<input id="eventDate" type="date" required></label><label>時刻（任意）<input id="eventTime" type="time"></label></div><label>メモ（任意）<textarea id="eventNote" rows="2" maxlength="500"></textarea></label><button class="primary-btn full" type="submit">保存する</button><button id="deleteEventBtn" class="danger-btn full" type="button" hidden>この予定を削除</button></form></dialog>
+<dialog id="habitDialog"><form id="habitForm" method="dialog" class="dialog-form"><div class="dialog-head"><h2>習慣を追加</h2><button type="button" class="icon-btn close-dialog">×</button></div><label>習慣の名前<input id="habitTitle" required maxlength="80" placeholder="例：英単語を覚える"></label><button class="primary-btn full" type="submit">追加する</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
